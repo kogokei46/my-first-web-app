@@ -1,12 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Pages Site</title>
+    <title>極み麺 陽だまり屋 | 公式サイト</title>
+    <style>
+        /* 1. 明るい雰囲気の配色と基本設定 */
+        :root {
+            --primary-orange: #ff9500; /* 活気のあるオレンジ */
+            --soft-yellow: #fff9e6;    /* 温かみのある背景色 */
+            --accent-red: #d32f2f;     /* 混雑状況などのアクセント */
+            --text-main: #4a3621;      /* 柔らかい濃茶色 */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            background-color: var(--soft-yellow);
+            line-height: 1.6;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--white);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-orange);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin: 0;
+        }
+
+        /* 3. 込み具合表示（ヒーローエリア） */
+        .hero {
+            background-color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-container {
+            display: inline-block;
+            background: var(--white);
+            border: 2px solid var(--primary-orange);
+            border-radius: 50px;
+            padding: 10px 30px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .status-label { font-weight: bold; margin-right: 10px; }
+        .status-value {
+            color: var(--accent-red);
+            font-weight: bold;
+            animation: blink 2s infinite; /* ライブ感を出すための点滅 */
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* 2. メニューセクション */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-orange);
+            margin: 10px auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 0 20px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            color: var(--primary-orange);
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        /* レスポンシブ調整 */
+        @media (max-width: 600px) {
+            .hero h2 { font-size: 1.5rem; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to My GitHub Pages Site</h1>
-    <p>This is my first GitHub Pages deployment!</p>
+
+<header>
+    <h1 class="logo">🍜 極み麺 陽だまり屋</h1>
+</header>
+
+<div class="hero">
+    <h2>「美味しい」で、今日を明るく。</h2>
+    <p>厳選した鶏ガラと煮干しのダブルスープ</p>
+    
+    <div class="status-container">
+        <span class="status-label">現在の混雑状況：</span>
+        <span class="status-value">● すぐにご案内可能です</span>
+    </div>
+    <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">※ 2026/02/15 21:26 現在</p>
+</div>
+
+<main>
+    <h3 class="section-title">お品書き</h3>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80" alt="醤油ラーメン" class="menu-image">
+            <div class="menu-info">
+                <p class="menu-name">特製 陽だまり醤油</p>
+                <p>三日間寝かせた熟成醤油のコクと香りが、細麺によく絡みます。</p>
+                <p class="menu-price">¥850</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1591814468924-caf88d1232e1?auto=format&fit=crop&w=600&q=80" alt="塩ラーメン" class="menu-image">
+            <div class="menu-info">
+                <p class="menu-name">透き通る 黄金塩</p>
+                <p>沖縄産の天然塩を使用。最後の一滴まで飲み干せる至極の一杯。</p>
+                <p class="menu-price">¥880</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=600&q=80" alt="チャーシュー麺" class="menu-image">
+            <div class="menu-info">
+                <p class="menu-name">炙りチャーシュー麺</p>
+                <p>提供直前にバーナーで炙った肉厚チャーシューがたっぷり5枚！</p>
+                <p class="menu-price">¥1,100</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>住所：東京都ラーメン区美味しい町 1-2-3</p>
+    <p>営業時間：11:00 〜 21:00（L.O. 20:30）</p>
+    <p>&copy; 2026 Kidami-men Hidamariya</p>
+</footer>
+
 </body>
 </html>
